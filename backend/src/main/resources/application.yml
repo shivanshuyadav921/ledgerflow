@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: ledgerflow
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ledgerflow}
+    username: ${SPRING_DATASOURCE_USERNAME:ledgerflow_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:ledgerflow_app_dev_pw}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
+    url: ${SPRING_FLYWAY_URL:jdbc:postgresql://localhost:5432/ledgerflow}
+    user: ${SPRING_FLYWAY_USER:ledgerflow_migrate}
+    password: ${SPRING_FLYWAY_PASSWORD:ledgerflow_migrate_dev_pw}
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: ledgerflow-consumers
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+  servlet:
+    multipart:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-http-form-post-size: 262144
+
+management:
+  server:
+    port: ${MANAGEMENT_SERVER_PORT:8081}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ledgerflow
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+ledgerflow:
+  runtime: ${LEDGERFLOW_RUNTIME:api}
+  workers: ${LEDGERFLOW_WORKERS:outbox,consumer,webhook,reconciliation}
+  jwt:
+    secret: ${LEDGERFLOW_JWT_SECRET:dev-only-256-bit-jwt-signing-secret-replace-me-1234567890abcd}
+    access-ttl-seconds: 600
+    refresh-ttl-seconds: 604800
+    cookie-secure: false
+  crypto:
+    key: ${LEDGERFLOW_CRYPTO_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+  cors:
+    allowed-origins: ${LEDGERFLOW_CORS_ORIGINS:http://localhost:3000}
+  rate-limit:
+    enabled: true
+  failures:
+    enabled: ${LEDGERFLOW_FAILURES_ENABLED:false}
+  webhooks:
+    allow-loopback: ${LEDGERFLOW_WEBHOOKS_ALLOW_LOOPBACK:false}
+  provider:
+    default-mode: success
+    auth-expiry-hours: 24

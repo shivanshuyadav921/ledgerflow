@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'ledgerflow-api'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend-api:8081']
+  - job_name: 'ledgerflow-worker'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend-worker:8083']

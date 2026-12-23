@@ -1,0 +1,12 @@
+ledgerflow:
+  failures:
+    enabled: true
+  webhooks:
+    allow-loopback: true
+  jwt:
+    cookie-secure: false
+
+logging:
+  structured:
+    format:
+      console: ecs

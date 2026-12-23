@@ -1,0 +1,11 @@
+.env
+*.log
+target/
+backend/target/
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

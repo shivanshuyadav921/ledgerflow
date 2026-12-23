@@ -1,0 +1,12 @@
+package com.ledgerflow.ledger;
+
+public enum JournalType {
+    CAPTURE,
+    CAPTURE_PROVIDER,
+    FEE,
+    SETTLEMENT,
+    REFUND_ACCEPTED,
+    REFUND_COMPLETED_UNSETTLED,
+    REFUND_COMPLETED_SETTLED,
+    REFUND_ACCEPTED_REVERSAL
+}
